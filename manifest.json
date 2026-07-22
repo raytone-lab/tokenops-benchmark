@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1",
+  "name": "Raytone Token Routing Baseline",
+  "published_at": "2026-07-22",
+  "license": "CC-BY-4.0",
+  "endpoint": "/v1/chat/completions",
+  "request_defaults": {
+    "temperature": 0,
+    "stream": false
+  },
+  "cases": [
+    {
+      "id": "structured-extraction-001",
+      "category": "structured-output",
+      "prompt": "Return only JSON with keys language and confidence for this sentence: The deployment completed successfully.",
+      "max_tokens": 80
+    },
+    {
+      "id": "code-repair-001",
+      "category": "coding",
+      "prompt": "Fix this JavaScript function and return only the corrected function: function sum(xs) { return xs.reduce((a, b) => a + b); }",
+      "max_tokens": 120
+    },
+    {
+      "id": "instruction-following-001",
+      "category": "instruction-following",
+      "prompt": "Explain idempotency in exactly two bullet points. Each bullet must contain fewer than twelve words.",
+      "max_tokens": 100
+    }
+  ],
+  "output_fields": [
+    "run_id",
+    "case_id",
+    "model",
+    "http_status",
+    "latency_ms",
+    "usage.prompt_tokens",
+    "usage.completion_tokens",
+    "usage.total_tokens",
+    "output_sha256",
+    "error"
+  ]
+}
